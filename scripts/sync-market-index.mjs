@@ -33,7 +33,9 @@ const checkOnly = argv.includes('--check')
 
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
 const version = option('version', pkg.version)
-const commit = option('commit', git('rev-parse', 'HEAD'))
+// Default to the release tag so `--check` keeps comparing the index entry
+// against the code commit, not against a later index-only merge commit.
+const commit = option('commit', taggedCommit(version) ?? git('rev-parse', 'HEAD'))
 const timestamp = Number(option('timestamp', git('log', '-1', '--format=%ct', commit) || Math.floor(Date.now() / 1000)))
 
 if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(version)) throw new Error(`not a SemVer version: ${version}`)
@@ -91,6 +93,19 @@ if (Array.isArray(pkg.keywords)) plugin.metadata.keywords = [...pkg.keywords]
 
 writeFileSync(INDEX, `${JSON.stringify(index, null, 2)}\n`, 'utf8')
 console.log(`updated market/index.json: ${pkg.name}@${version} -> ${commit}`)
+
+/**
+ * Commit named by the release tag for one version, when that tag exists.
+ * @param {string} version - package version.
+ * @returns {string | undefined} peeled commit SHA.
+ */
+function taggedCommit(version) {
+  try {
+    return git('rev-list', '-n', '1', `v${version}`)
+  } catch {
+    return undefined
+  }
+}
 
 /**
  * Run one git command in the repository root.
