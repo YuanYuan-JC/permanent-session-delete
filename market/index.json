@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "title": {
+    "en": "YuanYuan-JC DSH plugins",
+    "zh": "YuanYuan-JC 的 DSH 插件"
+  },
+  "description": {
+    "en": "Community plugins for DeepSeek Harness, maintained by YuanYuan-JC.",
+    "zh": "由 YuanYuan-JC 维护的 DeepSeek Harness 社区插件。"
+  },
+  "metadata": {
+    "categories": {
+      "sessions": {
+        "title": {
+          "en": "Sessions",
+          "zh": "会话"
+        }
+      }
+    },
+    "labels": {},
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "dsh-permanent-session-delete",
+      "title": {
+        "en": "Permanent delete",
+        "zh": "永久删除对话"
+      },
+      "description": {
+        "en": "Adds Delete permanently to the sidebar Session menu: removes the conversation's log, projection cache, and sub-agent sessions for good.",
+        "zh": "在侧边栏会话菜单中增加「永久删除」：彻底删除会话日志、投影缓存与子代理会话。"
+      },
+      "icon": "https://raw.githubusercontent.com/YuanYuan-JC/permanent-session-delete/v1.0.0/icon.svg",
+      "author": "YuanYuan-JC",
+      "homepage": "https://github.com/YuanYuan-JC/permanent-session-delete#readme",
+      "repository": {
+        "url": "https://github.com/YuanYuan-JC/permanent-session-delete"
+      },
+      "metadata": {
+        "category": "sessions",
+        "keywords": [
+          "deepseek-harness",
+          "dsh",
+          "dsh-plugin",
+          "session",
+          "delete"
+        ],
+        "labels": [],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1795075963,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/YuanYuan-JC/permanent-session-delete",
+            "commit": "47095ec8a267a9ad0d7cf9439c7dc27dbe190fd3"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        }
+      ]
+    }
+  ]
+}

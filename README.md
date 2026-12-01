@@ -35,6 +35,19 @@ Or in the app: **Plugins → Add plugin**, then a local checkout. The profile
 links the checkout, so edits take effect after reloading the plugin (or
 restarting the app).
 
+## Plugin market
+
+DSH reads plugin indexes the user adds in **Discover**. This repository ships a
+format-1 index at [`market/index.json`](market/index.json); add:
+
+```text
+https://raw.githubusercontent.com/YuanYuan-JC/permanent-session-delete/main/market/index.json
+```
+
+then search for **Permanent delete** / **永久删除对话**. The index pins the exact
+commit of each version, so installs never follow a moving branch. See
+[`market/README.md`](market/README.md) for the release procedure.
+
 ## Behavior
 
 - Works on **cold** conversations — rows the current app run has not opened.
