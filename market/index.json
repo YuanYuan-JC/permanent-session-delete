@@ -31,7 +31,7 @@
         "en": "Adds Delete permanently to the sidebar Session menu: removes the conversation's log, projection cache, and sub-agent sessions for good.",
         "zh": "在侧边栏会话菜单中增加「永久删除」：彻底删除会话日志、投影缓存与子代理会话。"
       },
-      "icon": "https://raw.githubusercontent.com/YuanYuan-JC/permanent-session-delete/v1.0.0/icon.svg",
+      "icon": "https://raw.githubusercontent.com/YuanYuan-JC/permanent-session-delete/v1.1.0/icon.svg",
       "author": "YuanYuan-JC",
       "homepage": "https://github.com/YuanYuan-JC/permanent-session-delete#readme",
       "repository": {
@@ -50,6 +50,18 @@
         "sortKeys": {}
       },
       "versions": [
+        {
+          "version": "1.1.0",
+          "publishTimestamp": 1797319358,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/YuanYuan-JC/permanent-session-delete",
+            "commit": "f7f9419f8e493db1deaa339cce6cba5acfc70bc8"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.2"
+          }
+        },
         {
           "version": "1.0.0",
           "publishTimestamp": 1795075963,
