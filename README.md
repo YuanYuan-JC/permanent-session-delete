@@ -17,11 +17,12 @@ delete, and will be marked deprecated once the official feature ships.
 
 | Plugin | DeepSeek Harness | Notes |
 |---|---|---|
-| `1.0.x` | `0.2.2-rc.5` | Verified against the Desktop profile with JSONL persistence |
+| `1.1.x` | `0.3.0-rc.2` | Current release; verified against the Desktop profile with JSONL persistence |
+| `1.0.x` | `0.2.2-rc.5` | Previous release; not installable on 0.3.x |
 
-`package.json` declares `engines.dsh` (`>=0.2.2-rc.5 <0.3.0-0`), so the Plugin
-Manager refuses an installation on an unverified DSH version instead of
-running against APIs it has not seen.
+`package.json` declares `engines.dsh` (`^0.3.0-rc.2`), so the Plugin Manager
+refuses an installation on an unverified DSH version instead of running
+against APIs it has not seen.
 
 ## Install
 
